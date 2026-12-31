@@ -1,11 +1,12 @@
 "use strict";
 const LOOK = {
-  "ACT-1": ["ACT1 - 9'", "var(--act1)"], "ACT-2": ["ACT2 - 9'", "var(--act2)"],
-  "GWB-1": ["GWB1 - 9'", "var(--gwb1)"], "GWB-2": ["GWB2 - 8'", "var(--gwb2)"],
+  "SV-1": ["Sheet vinyl", "var(--sv)"], "LVT-1": ["Luxury vinyl tile", "var(--lvt)"], "CPT-1": ["Carpet tile", "var(--cpt)"],
+  "PT-1": ["Porcelain tile", "var(--pt)"], "SC": ["Sealed concrete", "var(--sc)"],
 };
 const $ = s => document.querySelector(s);
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const sf = (n, d = 1) => n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 const el = (name, at = {}, text) => {
   const e = document.createElementNS("http://www.w3.org/2000/svg", name);
   for (const k in at) e.setAttribute(k, at[k]);
@@ -93,12 +94,11 @@ function tally() {
   };
   requestAnimationFrame(step);
   $("#again").hidden = !on.size;
-  if (touched) $("#hint").textContent = on.size === rooms.length ? "That's the whole ceiling takeoff." : `${on.size} of ${rooms.length} rooms. These are the areas Monday measured.`;
+  if (touched) $("#hint").textContent = on.size === rooms.length ? "That's the whole flooring takeoff." : `${on.size} of ${rooms.length} rooms. These are the areas Monday measured.`;
 }
 $("#again").addEventListener("click", () => { touched = true; [...on].forEach(empty); $("#hint").textContent = "Go ahead, click one."; });
 
 /* three clicks on their own, so it's clear what to do */
-plan.append(el("text", { class: "no", x: 96.8, y: 52.3 }, "Mechanical"));
 const pointer = el("path", { class: "pointer", d: "M0 0V3.3L.85 2.55 1.4 3.75 1.95 3.5 1.4 2.35H2.45Z", fill: "#1c1c1f", stroke: "#fff", "stroke-width": .2, style: "opacity:0;transform:translate(60px,34px)" });
 plan.append(pointer);
 function hidePointer() { pointer.style.opacity = 0; }
@@ -119,17 +119,38 @@ async function show() {
 }
 new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); show(); } }, { threshold: .35 }).observe(plan);
 
-/* ---- the totals table, from the same rooms */
-const total = (label, items, area, color) => {
-  const tr = document.createElement("tr"), th = document.createElement("th");
-  th.scope = "row";
-  if (color) { const i = document.createElement("i"); i.style.setProperty("--c", color); th.append(i); }
-  th.append(label); tr.append(th);
-  for (const t of [color ? "A2.1 Reflected Ceiling Plan" : "", items, sf(area)]) { const td = document.createElement("td"); td.textContent = t; tr.append(td); }
+/* ---- the totals table, from the real takeoffs of the sample building */
+const SHOWN = ["Sheet vinyl", "Carpet tile", "Slab on grade - 0'-4\"", "Grade beam - 3'", "Cast-in-place pile", "2x4 light", "Branch conduit", "Domestic cold water", "Sanitary drain", "Sink"];
+for (const name of SHOWN) {
+  const t = PLAN.totals.find(t => t.name === name), tr = document.createElement("tr"), th = document.createElement("th"), i = document.createElement("i");
+  th.scope = "row"; i.style.setProperty("--c", t.color); th.append(i, t.name); tr.append(th);
+  for (const v of [t.sheet, t.lf || t.sf ? "" : t.items, t.lf ? sf(t.lf) : "", t.sf ? sf(t.sf) : "", t.cy ? sf(t.cy) : ""]) { const td = document.createElement("td"); td.textContent = v; tr.append(td); }
+  tr.append(make("td", "one", t.cy ? `${sf(t.cy)} cu yd` : t.sf ? `${sf(t.sf)} sf` : t.lf ? `${sf(t.lf)} ft` : String(t.items)));   // a phone shows this one instead
   $("#totals").append(tr);
-};
-for (const k in LOOK) { const of = rooms.filter(r => r.type === k); total(LOOK[k][0], of.length, of.reduce((a, r) => a + r.sf, 0), LOOK[k][1]); }
-total("Total", rooms.length, rooms.reduce((a, r) => a + r.sf, 0));
+}
+
+/* ---- pick a trade: the program's own list */
+const mark = ([kind, name, color]) => { const li = make("li", kind, name); li.style.setProperty("--c", color); return li; };
+const toolCount = TRADES.reduce((a, t) => a + t.sets.reduce((b, s) => b + s[1].length, 0), 0);
+document.querySelectorAll("[data-trades]").forEach(e => e.textContent = TRADES.length);
+document.querySelectorAll("[data-tools]").forEach(e => e.textContent = toolCount);
+function kit(t) {
+  const box = $("#kit"), all = t.key === "gc", top = make("header");
+  top.append(make("h3", "", t.name), make("p", "", all ? `Every trade's tools in one place: ${toolCount} of them.` : t.what + "."));
+  const sets = make("div", "sets");
+  for (const [name, tools] of all ? [...t.sets, ...TRADES.filter(x => x !== t).map(x => [x.name, x.sets.flatMap(s => s[1])])].map(([n, l], i) => [n, i ? l.slice(0, 3) : l, l.length]) : t.sets) {
+    const s = make("section"), ul = make("ul"); s.append(make("h4", "", name)); ul.append(...tools.map(mark)); s.append(ul); sets.append(s);
+  }
+  box.classList.toggle("all", all);
+  box.replaceChildren(top, sets);
+}
+for (const t of TRADES) {
+  const b = make("button", "", t.name); b.type = "button"; b.setAttribute("aria-pressed", "false");
+  b.addEventListener("click", () => { document.querySelectorAll("#pick button").forEach(x => x.setAttribute("aria-pressed", x === b)); kit(t); });
+  $("#pick").append(b);
+  if (t.key === "electrical") b.click();
+}
+{ const p = $("#pick"), b = p.querySelector("[aria-pressed=true]"); p.scrollLeft = b.offsetLeft - p.offsetLeft - 60; }
 
 /* ---- dark and light window */
 document.querySelectorAll("[data-look]").forEach(b => b.addEventListener("click", () => {
