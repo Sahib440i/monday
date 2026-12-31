@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monday: free takeoff program for Windows</title>
+<meta name="description" content="Open your drawings, click a room, get the area. Walls, ceilings, counts and Excel export. Free, with no account.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Monday. Click a room. Get the area.">
+<meta property="og:description" content="A free takeoff program for Windows. No account.">
+<meta property="og:image" content="https://sahib440i.github.io/monday/media/share.jpg">
+<meta property="og:url" content="https://sahib440i.github.io/monday/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="bar">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#top"><img src="media/icon.svg" alt="" width="26" height="26">Monday</a>
+    <div class="links">
+      <a href="#measure">Measure</a>
+      <a href="#compare">Compare</a>
+      <a href="#claude">Claude</a>
+      <a href="#specs">Specs</a>
+    </div>
+    <a class="btn small" href="#download">Download</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <h1>Click a room.<br class="br"> Get the area.</h1>
+  <p class="lead">Monday is a free takeoff program for Windows. Open your drawings, measure what you need, and send the numbers to Excel.</p>
+  <p class="cta"><a class="btn" href="download/MondaySetup.exe" download data-get>Download for Windows</a></p>
+  <p class="under">Free. No account.</p>
+
+  <figure class="demo" id="demo">
+    <svg id="plan" viewBox="-1.5 -1.5 115 65" role="group" aria-label="Floor plan of a sample clinic. Each room is a button that measures it."></svg>
+    <figcaption>
+      <ul id="tally" aria-live="polite"></ul>
+      <button type="button" id="again" hidden>Clear</button>
+    </figcaption>
+  </figure>
+  <p class="hint" id="hint">Go ahead, click one.</p>
+</section>
+
+<section class="stage dark">
+  <div class="wrap">
+    <h2>The whole set, in one&nbsp;window.</h2>
+    <p class="lead">Sheets and tools on the left. Your takeoff adding itself up underneath. The drawing gets everything else.</p>
+  </div>
+  <div class="window">
+    <img src="media/window-dark.webp" width="2400" height="1459" alt="Monday with a reflected ceiling plan open. Every room is filled in the colour of its ceiling type, and the list below adds up the areas.">
+    <img src="media/window-light.webp" width="2400" height="1459" alt="The same drawing with Monday in light colours." class="alt" loading="lazy">
+  </div>
+  <div class="switch" role="group" aria-label="Window colours">
+    <button type="button" aria-pressed="true" data-look="dark">Dark</button>
+    <button type="button" aria-pressed="false" data-look="light">Light</button>
+  </div>
+</section>
+
+<section class="numbers wrap">
+  <h2>We clicked 16 rooms and timed it.</h2>
+  <dl>
+    <div><dt>All 16 filled, named and added up</dt><dd>54<span> seconds</span></dd></div>
+    <div><dt>Furthest any room was from its true size</dt><dd>0.8<span>%</span></dd></div>
+    <div><dt>Rooms traced by hand</dt><dd>0</dd></div>
+  </dl>
+  <p class="note">Click the next room without waiting for the last one. Monday finds the walls, ignores the door swings and furniture, and reads the room's name off the drawing.<a href="#n1" class="fn" aria-label="Note 1">1</a></p>
+</section>
+
+<section class="rows" id="measure">
+  <div class="row wrap">
+    <div class="say">
+      <h2>Walls know their height.</h2>
+      <p>Name a wall type "W1 - 10'" and every length you draw gives you the wall area too. Points snap to the lines on the drawing, so corners land where they should.</p>
+    </div>
+    <img src="media/walls.webp" width="1754" height="1204" loading="lazy" alt="Partitions traced in red and blue on a floor plan, with their lengths, and a tick on every door.">
+  </div>
+  <div class="row wrap flip">
+    <div class="say">
+      <h2>Ceiling grid, laid out.</h2>
+      <p>Pick a ceiling and Monday lays out the T-bar: main tees, cross tees and wall angle, each with its own total. Choose 2x4 or 2x2.</p>
+    </div>
+    <img src="media/grid.webp" width="1754" height="1204" loading="lazy" alt="Three exam rooms with main tees and cross tees drawn across the ceiling.">
+  </div>
+</section>
+
+<section class="excel wrap">
+  <h2>Then it's a spreadsheet.</h2>
+  <p class="lead">Everything you measured, totalled by type and by sheet, in a normal Excel file. These are the totals from the rooms above.</p>
+  <div class="sheet" tabindex="0" role="region" aria-label="Takeoff totals">
+    <table>
+      <thead><tr><th scope="col">Subject</th><th scope="col">Sheet</th><th scope="col">Items</th><th scope="col">Area, sf</th></tr></thead>
+      <tbody id="totals"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="compare" id="compare">
+  <div class="wrap">
+    <h2>What did the addendum change?</h2>
+    <p class="lead">Put the new sheet over the old one. Anything only on the old sheet turns red. Anything new turns blue. Here, one wall moved four feet.</p>
+    <img src="media/compare.webp" width="1754" height="1100" loading="lazy" alt="Two issues of a floor plan laid over each other. A wall shows once in red and once in blue, four feet apart.">
+  </div>
+</section>
+
+<section class="claude dark" id="claude">
+  <div class="wrap">
+    <div class="say">
+      <h2>Ask the drawing a&nbsp;question.</h2>
+      <p>Claude sits beside the sheet. It can read the set, measure, and add markups for you, and Undo takes back anything it did.</p>
+      <p>This is a real answer. We asked about drywall ceilings. It added them up, then told us two of our own ceilings had the wrong height.</p>
+      <p class="quiet">Optional. It uses Claude Code with your own Claude account.<a href="#n2" class="fn" aria-label="Note 2">2</a></p>
+    </div>
+    <img src="media/claude.webp" width="600" height="1340" loading="lazy" alt="The Claude panel answering which rooms get a drywall ceiling, with the area of each.">
+  </div>
+</section>
+
+<section class="more wrap">
+  <h2>It fits the way you already work.</h2>
+  <ul>
+    <li><h3>Your PDFs stay PDFs</h3><p>Markups save into the file as ordinary PDF markups, so other PDF programs can read them.</p></li>
+    <li><h3>Bring your tool sets</h3><p>Loads Bluebeam tool sets (.btx). Open a drawing that's already marked up and its tools come back with it.</p></li>
+    <li><h3>Nothing lost</h3><p>Every change is kept on your computer as you make it. After a crash or a power cut, it's still there.</p></li>
+    <li><h3>Your drawings stay with you</h3><p>Monday doesn't upload anything and doesn't track you. Only the parts Claude needs leave your computer, and only when you ask it something.</p></li>
+    <li><h3>Any scale</h3><p>Set one for each sheet, or for one detail on a sheet. Not sure it printed true? Calibrate from a dimension you trust.</p></li>
+    <li><h3>All the markups too</h3><p>Clouds, callouts, text, highlights, arrows, stamps, and a legend that keeps up as you measure.</p></li>
+  </ul>
+</section>
+
+<section class="free" id="download">
+  <div class="wrap">
+    <img src="media/icon.svg" alt="" width="104" height="104">
+    <h2>Free.</h2>
+    <p class="lead">No account, no trial, no card. Download it and open a drawing.</p>
+    <p class="cta"><a class="btn" href="download/MondaySetup.exe" download data-get>Download for Windows</a></p>
+    <p class="under"><span data-info>Version 1.3.3, 75 MB</span>. Windows 11 or 10, 64-bit.</p>
+    <p class="other" id="other" hidden>You're not on Windows right now. Open this page on a Windows computer to install Monday.</p>
+
+    <ol class="steps">
+      <li><h3>Open MondaySetup</h3><p>It's in your Downloads folder.</p></li>
+      <li><h3>Get past the blue box</h3><p>Windows says it doesn't recognize the app, because Monday is new and isn't signed yet. Press <b>More info</b>, then <b>Run anyway</b>.</p></li>
+      <li><h3>Press Install</h3><p>It takes a few seconds and needs no admin password.</p></li>
+    </ol>
+    <p class="sample">No drawing handy? <a href="download/Harbour-Street-Clinic.pdf" download>Get the sample set</a> used on this page.</p>
+  </div>
+</section>
+
+<section class="specs wrap" id="specs">
+  <h2>Specs</h2>
+  <dl>
+    <div><dt>Computer</dt><dd>Windows 11 or Windows 10, 64-bit. Built and tested on Windows 11.</dd></div>
+    <div><dt>Size</dt><dd>75 MB to download, 180 MB installed.</dd></div>
+    <div><dt>Opens</dt><dd>PDF drawings, and Bluebeam tool sets (.btx).</dd></div>
+    <div><dt>Saves</dt><dd>PDF, Excel (.xlsx) and CSV.</dd></div>
+    <div><dt>Measures</dt><dd>Length, polylength, area with cutouts, perimeter, count, angle, wall area from a height, and room fill.</dd></div>
+    <div><dt>Units</dt><dd>Feet and inches, decimal feet, or metric.</dd></div>
+    <div><dt>Removing it</dt><dd>Windows Settings, Apps, Monday. Your drawings and tool sets stay.</dd></div>
+    <div><dt>Licence</dt><dd>Free and open source, GNU AGPL 3.0 or later. <a href="download/Monday-1.3.3-source.zip" download data-source>Get the source</a>.</dd></div>
+    <div><dt>Check the file</dt><dd>SHA-256 <code data-sha></code></dd></div>
+  </dl>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <ol>
+      <li id="n1">Timed on December 31, 2026, on the 17-room sample clinic shown here, with a clean drawing and the door gap set to 7 feet. The mechanical room has no ceiling, so 16 were filled. Real drawings can be messier, and busy or renovation plans can fool room fill. Look at each outline before you use the number.</li>
+      <li id="n2">Claude is made by Anthropic and is not part of Monday. It needs Claude Code on your computer and your own Claude account, which may cost money. When you ask it something, the parts of the drawing it needs go to Anthropic. It can make mistakes, so check its answers.</li>
+    </ol>
+    <p>Harbour Street Clinic is a made-up building. Every picture on this page is the real program.</p>
+    <p>Monday is an independent project. It is not made by, or connected with, Bluebeam, Anthropic, Microsoft or monday.com. Their names belong to them.</p>
+    <p>This site has no cookies and no trackers.</p>
+  </div>
+</footer>
+
+<script src="plan.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
