@@ -131,7 +131,7 @@ for (const name of SHOWN) {
 
 /* ---- pick a trade: the program's own list */
 const mark = ([kind, name, color]) => { const li = make("li", kind, name); li.style.setProperty("--c", color); return li; };
-const toolCount = TRADES.reduce((a, t) => a + t.sets.reduce((b, s) => b + s[1].length, 0), 0);
+const toolCount = TRADES.reduce((a, t) => a + t.sets.reduce((b, s) => b + s[1].length, 0), ALWAYS[0][1].length);
 document.querySelectorAll("[data-trades]").forEach(e => e.textContent = TRADES.length);
 document.querySelectorAll("[data-tools]").forEach(e => e.textContent = toolCount);
 function kit(t) {
@@ -143,6 +143,12 @@ function kit(t) {
   }
   box.classList.toggle("all", all);
   box.replaceChildren(top, sets);
+  if (all) return;
+  const more = make("div", "along"), row = (head, parts) => { const p = make("p"); p.append(make("b", "", head), parts); more.append(p); };
+  const from = t.also.map(a => a.split("/")[1]);
+  if (from.length) row("Comes along from other trades", from.join(", "));
+  row("Always there", ALWAYS[0][1].map(x => x[1]).join(", "));
+  box.append(more);
 }
 for (const t of TRADES) {
   const b = make("button", "", t.name); b.type = "button"; b.setAttribute("aria-pressed", "false");

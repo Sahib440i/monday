@@ -99,6 +99,10 @@ ul, ol { list-style: none; padding: 0; }
 .kit header p { color: var(--night-dim); margin-top: 4px; }
 .kit .sets { columns: 3; column-gap: 40px; margin-top: 28px; }
 .kit section { break-inside: avoid; margin-bottom: 26px; }
+.kit .along { border-top: 1px solid #ffffff1f; margin-top: 18px; padding-top: 22px; }
+.kit .along p { font-size: 15px; line-height: 1.5; color: #d4d4da; }
+.kit .along p + p { margin-top: 12px; }
+.kit .along b { display: block; font-weight: 600; color: #fff; }
 .kit h4 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
 .kit li { display: flex; align-items: center; gap: 12px; font-size: 15px; line-height: 1.35; padding: 4px 0; color: #d4d4da; }
 .kit li::before { content: ""; flex: none; width: 18px; background: var(--c); }

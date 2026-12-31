@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=1.4.0">
+<link rel="stylesheet" href="style.css?v=1.5.0">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -56,8 +56,8 @@
     <p class="lead">Sheets and tools on the left. Your takeoff adding itself up underneath. The drawing gets everything else.</p>
   </div>
   <div class="window">
-    <img src="media/window-dark.webp?v=1.4.0" width="2400" height="1459" alt="Monday with a floor plan open. Every room is filled in the colour of its floor finish, and the list below adds up the areas.">
-    <img src="media/window-light.webp?v=1.4.0" width="2400" height="1459" alt="The same drawing with Monday in light colours." class="alt" loading="lazy">
+    <img src="media/window-dark.webp?v=1.5.0" width="2400" height="1459" alt="Monday with a floor plan open. Every room is filled in the colour of its floor finish, and the list below adds up the areas.">
+    <img src="media/window-light.webp?v=1.5.0" width="2400" height="1459" alt="The same drawing with Monday in light colours." class="alt" loading="lazy">
   </div>
   <div class="switch" role="group" aria-label="Window colours">
     <button type="button" aria-pressed="true" data-look="dark">Dark</button>
@@ -67,10 +67,10 @@
 
 <section class="trades wrap" id="trades">
   <h2>Pick your trade.</h2>
-  <p class="lead">Monday shows the tools for it and leaves out the rest. Pick more than one if you do more than one. General contractors get everything.</p>
+  <p class="lead">Its tools are there, ready-made, along with the ones it needs from other trades. A list at the top of the tools shows any other trade, or all of them. General contractors get everything.</p>
   <div class="pick" id="pick" role="group" aria-label="Trades"></div>
   <div class="kit dark" id="kit" aria-live="polite"></div>
-  <p class="under">Not on the list? Pick "Something else" and name your own tools. Every tool can be renamed, recoloured or thrown out.</p>
+  <p class="under">Duplicate a tool, rename it, make your own, and save them for the next job. Not on the list? Pick "Something else" and start your own.</p>
 </section>
 
 <section class="numbers wrap">
@@ -103,7 +103,7 @@
       <h2>Walls know their height.</h2>
       <p>Name a wall <b>W1 - 10'</b> and every length you draw gives you the wall area too. Points snap to the lines on the drawing, so corners land where they should.</p>
     </div>
-    <img src="media/walls.webp?v=1.4.0" width="1754" height="1204" loading="lazy" alt="Partitions traced in red and blue on a floor plan, with their lengths, and a tick on every door.">
+    <img src="media/walls.webp?v=1.5.0" width="1754" height="1204" loading="lazy" alt="Partitions traced in red and blue on a floor plan, with their lengths, and a tick on every door.">
   </div>
   <div class="row wrap flip">
     <div class="say">
@@ -129,7 +129,7 @@
   <div class="wrap">
     <h2>What did the addendum change?</h2>
     <p class="lead">Put the new sheet over the old one. Anything only on the old sheet turns red. Anything new turns blue. Here, one wall moved four feet.</p>
-    <img src="media/compare.webp?v=1.4.0" width="1754" height="1100" loading="lazy" alt="Two issues of a floor plan laid over each other. A wall shows once in red and once in blue, four feet apart.">
+    <img src="media/compare.webp?v=1.5.0" width="1754" height="1100" loading="lazy" alt="Two issues of a floor plan laid over each other. A wall shows once in red and once in blue, four feet apart.">
   </div>
 </section>
 
@@ -174,7 +174,7 @@
       <p>This is a real answer. We asked it to count the lights. It got all 52, sorted them by type and room, and told us our sheet was missing its fixture schedule.</p>
       <p class="quiet">Optional. It uses Claude Code with your own Claude account.<a href="#n5" class="fn" aria-label="Note 5">5</a></p>
     </div>
-    <img src="media/claude.webp?v=1.4.0" width="600" height="1250" loading="lazy" alt="The Claude panel with a table of light fixtures: how many of each type, and in which rooms.">
+    <img src="media/claude.webp?v=1.5.0" width="600" height="1250" loading="lazy" alt="The Claude panel with a table of light fixtures: how many of each type, and in which rooms.">
   </div>
 </section>
 
@@ -196,7 +196,7 @@
     <h2>Free.</h2>
     <p class="lead">No account, no trial, no card. Download it and open a drawing.</p>
     <p class="cta"><a class="btn" href="download/MondaySetup.exe" download data-get>Download for Windows</a></p>
-    <p class="under"><span data-info>Version 1.4.0, 75 MB</span>. Windows 11 or 10, 64-bit.</p>
+    <p class="under"><span data-info>Version 1.5.0, 75 MB</span>. Windows 11 or 10, 64-bit.</p>
     <p class="other" id="other" hidden>You're not on Windows right now. Open this page on a Windows computer to install Monday.</p>
 
     <ol class="steps">
@@ -219,7 +219,7 @@
     <div><dt>Trades</dt><dd><span data-trades></span> trades, <span data-tools></span> tools to start with, and any you add.</dd></div>
     <div><dt>Units</dt><dd>Feet and inches, decimal feet, or metric.</dd></div>
     <div><dt>Removing it</dt><dd>Windows Settings, Apps, Monday. Your drawings and tool sets stay.</dd></div>
-    <div><dt>Licence</dt><dd>Free and open source, GNU AGPL 3.0 or later. <a href="download/Monday-1.4.0-source.zip" download data-source>Get the source</a>.</dd></div>
+    <div><dt>Licence</dt><dd>Free and open source, GNU AGPL 3.0 or later. <a href="download/Monday-1.5.0-source.zip" download data-source>Get the source</a>.</dd></div>
     <div><dt>Check the file</dt><dd>SHA-256 <code data-sha></code></dd></div>
   </dl>
 </section>
@@ -240,8 +240,8 @@
   </div>
 </footer>
 
-<script src="plan.js?v=1.4.0"></script>
-<script src="trades.js?v=1.4.0"></script>
-<script src="page.js?v=1.4.0"></script>
+<script src="plan.js?v=1.5.0"></script>
+<script src="trades.js?v=1.5.0"></script>
+<script src="page.js?v=1.5.0"></script>
 </body>
 </html>
