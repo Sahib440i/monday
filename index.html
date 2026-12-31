@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=1.5.0">
+<link rel="stylesheet" href="style.css?v=1.6.0">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -56,8 +56,8 @@
     <p class="lead">Sheets and tools on the left. Your takeoff adding itself up underneath. The drawing gets everything else.</p>
   </div>
   <div class="window">
-    <img src="media/window-dark.webp?v=1.5.0" width="2400" height="1459" alt="Monday with a floor plan open. Every room is filled in the colour of its floor finish, and the list below adds up the areas.">
-    <img src="media/window-light.webp?v=1.5.0" width="2400" height="1459" alt="The same drawing with Monday in light colours." class="alt" loading="lazy">
+    <img src="media/window-dark.webp?v=1.6.0" width="2400" height="1459" alt="Monday with a floor plan open. Every room is filled in the colour of its floor finish, and the list below adds up the areas.">
+    <img src="media/window-light.webp?v=1.6.0" width="2400" height="1459" alt="The same drawing with Monday in light colours." class="alt" loading="lazy">
   </div>
   <div class="switch" role="group" aria-label="Window colours">
     <button type="button" aria-pressed="true" data-look="dark">Dark</button>
@@ -89,34 +89,47 @@
       <h2>One click, one light.</h2>
       <p>Pick a fixture, click each one, and the count keeps itself. Draw the conduit between them and you have the length too. It works the same for doors, plumbing fixtures, sprinkler heads or trees.</p>
     </div>
-    <img src="media/lights.webp" width="1754" height="1204" loading="lazy" alt="A lighting plan with a red dot on every 2x4 light, a green mark on every downlight, and the conduit traced between them.">
+    <img src="media/lights.webp?v=1.6.0" width="1754" height="1204" loading="lazy" alt="A lighting plan with a red dot on every 2x4 light, a green mark on every downlight, and the conduit traced between them.">
   </div>
   <div class="row wrap flip">
     <div class="say">
       <h2>Slabs know their depth.</h2>
       <p>Name an area <b>Slab on grade - 0'-4"</b> and you get cubic yards along with square feet. Same for gravel, topsoil, asphalt and excavation.</p>
     </div>
-    <img src="media/slab.webp" width="1754" height="1204" loading="lazy" alt="A foundation plan with two slab thicknesses filled in pink and purple, grade beams in blue and a mark on every pile.">
+    <img src="media/slab.webp?v=1.6.0" width="1754" height="1204" loading="lazy" alt="A foundation plan with two slab thicknesses filled in pink and purple, grade beams in blue and a mark on every pile.">
   </div>
   <div class="row wrap">
     <div class="say">
       <h2>Walls know their height.</h2>
       <p>Name a wall <b>W1 - 10'</b> and every length you draw gives you the wall area too. Points snap to the lines on the drawing, so corners land where they should.</p>
     </div>
-    <img src="media/walls.webp?v=1.5.0" width="1754" height="1204" loading="lazy" alt="Partitions traced in red and blue on a floor plan, with their lengths, and a tick on every door.">
+    <img src="media/walls.webp?v=1.6.0" width="1754" height="1204" loading="lazy" alt="Partitions traced in red and blue on a floor plan, with their lengths, and a tick on every door.">
   </div>
   <div class="row wrap flip">
     <div class="say">
       <h2>Follow the pipe.</h2>
       <p>Click along a run and every bend adds to the total. Water, drain, gas, duct and cable each keep their own colour and their own number.</p>
     </div>
-    <img src="media/pipes.webp" width="1754" height="1204" loading="lazy" alt="A plumbing plan with cold water traced in red, drains in orange, and marks on the fixtures in two washrooms.">
+    <img src="media/pipes.webp?v=1.6.0" width="1754" height="1204" loading="lazy" alt="A plumbing plan with cold water traced in red, drains in orange, and marks on the fixtures in two washrooms.">
+  </div>
+</section>
+
+<section class="grid wrap" id="ceilings">
+  <h2>Mark a bit. Monday does the&nbsp;rest.</h2>
+  <p class="lead">Mark one main tee, one cross tee and one panel on a reflected ceiling plan, then press G. Monday follows the grid that's already printed on the sheet, room after room, and names each ceiling from its tag.<a href="#n2" class="fn" aria-label="Note 2">2</a></p>
+  <div class="two">
+    <figure><img src="media/ceiling-one.webp?v=1.6.0" width="1400" height="925" loading="lazy" alt="A reflected ceiling plan with one red main tee, one blue cross tee and one yellow panel marked in the staff room."><figcaption>What we marked</figcaption></figure>
+    <figure><img src="media/ceiling-all.webp?v=1.6.0" width="1400" height="925" loading="lazy" alt="The same plan with every tee traced and every grid ceiling filled in, yellow for ACT-1 and green for ACT-2. The drywall ceilings are left empty."><figcaption>What Monday added</figcaption></figure>
+  </div>
+  <div class="list">
+    <div><h3>One total for the job. Open it for each&nbsp;room.</h3><p>Thirty rooms of the same tile are one line in the list, not thirty. Or group by room, and see the mains, tees and panels that go into it.</p></div>
+    <img src="media/ceiling-list.webp?v=1.6.0" width="1230" height="302" loading="lazy" alt="The takeoff list. Main Tee, 1,303.50 feet, is opened to show 86 feet in each exam room.">
   </div>
 </section>
 
 <section class="excel wrap">
   <h2>Then it's a spreadsheet.</h2>
-  <p class="lead">Everything you measured, totalled by type and by sheet, in a normal Excel file. These are real totals from the sample building.</p>
+  <p class="lead">Everything you measured, totalled by type, by room and by sheet, in a normal Excel file. These are real totals from the sample building.</p>
   <div class="sheet" tabindex="0" role="region" aria-label="Takeoff totals">
     <table>
       <thead><tr><th scope="col">Subject</th><th scope="col">Sheet</th><th scope="col">Count</th><th scope="col">Length, ft</th><th scope="col">Area, sf</th><th scope="col">Volume, cu yd</th><th scope="col" class="one">Total</th></tr></thead>
@@ -129,7 +142,7 @@
   <div class="wrap">
     <h2>What did the addendum change?</h2>
     <p class="lead">Put the new sheet over the old one. Anything only on the old sheet turns red. Anything new turns blue. Here, one wall moved four feet.</p>
-    <img src="media/compare.webp?v=1.5.0" width="1754" height="1100" loading="lazy" alt="Two issues of a floor plan laid over each other. A wall shows once in red and once in blue, four feet apart.">
+    <img src="media/compare.webp?v=1.6.0" width="1754" height="1100" loading="lazy" alt="Two issues of a floor plan laid over each other. A wall shows once in red and once in blue, four feet apart.">
   </div>
 </section>
 
@@ -140,23 +153,23 @@
     <div class="cards">
       <article>
         <h3>Forms fill in like forms</h3>
-        <p>Press F. Monday finds the blanks and boxes them, even on a flat PDF that was never made to be filled in. Click, type, press Enter, and you're in the next box.<a href="#n2" class="fn" aria-label="Note 2">2</a></p>
+        <p>Press F. Monday finds the blanks and boxes them, even on a flat PDF that was never made to be filled in. Click, type, press Enter, and you're in the next box.<a href="#n3" class="fn" aria-label="Note 3">3</a></p>
         <img src="media/form.webp" width="1400" height="1173" loading="lazy" alt="A change order form with a light blue box on every blank. Project, date, name and a tick box are filled in, and it is signed.">
       </article>
       <article>
         <h3>A signature, ready for next time</h3>
-        <p>Type your name, pick the one you like, or draw your own. Monday keeps it on your computer, and signing takes one click after that.<a href="#n2" class="fn" aria-label="Note 2">2</a></p>
+        <p>Type your name, pick the one you like, or draw your own. Monday keeps it on your computer, and signing takes one click after that.<a href="#n3" class="fn" aria-label="Note 3">3</a></p>
         <img src="media/sign.webp" width="1000" height="823" loading="lazy" alt="Eight signature styles for the name Alex Morgan, with the first one picked.">
       </article>
       <article>
         <h3>Match the font that's there</h3>
-        <p>Drag a box around any words on the sheet. What you type next has the same font, size and colour. Note 6 below is ours.<a href="#n3" class="fn" aria-label="Note 3">3</a></p>
+        <p>Drag a box around any words on the sheet. What you type next has the same font, size and colour. Note 6 below is ours.<a href="#n4" class="fn" aria-label="Note 4">4</a></p>
         <img src="media/match-before.webp" width="1400" height="784" loading="lazy" alt="Five notes on a drawing, with a box dragged around the fifth.">
         <img src="media/match-after.webp" width="1400" height="784" loading="lazy" alt="The same notes with a sixth added in the same lettering.">
       </article>
       <article class="lock">
         <h3>Unlock in one click</h3>
-        <p>Some PDFs open but won't let you print, copy or mark them up. Press Unlock and Monday makes a copy that will. The original stays as it was.<a href="#n4" class="fn" aria-label="Note 4">4</a></p>
+        <p>Some PDFs open but won't let you print, copy or mark them up. Press Unlock and Monday makes a copy that will. The original stays as it was.<a href="#n5" class="fn" aria-label="Note 5">5</a></p>
         <ul aria-label="Files before and after">
           <li><span>Addendum 2.pdf</span><b>Locked against changes</b></li>
           <li><span>Addendum 2 - Unlocked.pdf</span><b class="ok">Ready to mark up</b></li>
@@ -172,9 +185,9 @@
       <h2>Ask the drawing a&nbsp;question.</h2>
       <p>Claude sits beside the sheet. It can read the set, measure, and add markups for you, and Undo takes back anything it did.</p>
       <p>This is a real answer. We asked it to count the lights. It got all 52, sorted them by type and room, and told us our sheet was missing its fixture schedule.</p>
-      <p class="quiet">Optional. It uses Claude Code with your own Claude account.<a href="#n5" class="fn" aria-label="Note 5">5</a></p>
+      <p class="quiet">Optional. It uses Claude Code with your own Claude account.<a href="#n6" class="fn" aria-label="Note 6">6</a></p>
     </div>
-    <img src="media/claude.webp?v=1.5.0" width="600" height="1250" loading="lazy" alt="The Claude panel with a table of light fixtures: how many of each type, and in which rooms.">
+    <img src="media/claude.webp?v=1.6.0" width="600" height="1250" loading="lazy" alt="The Claude panel with a table of light fixtures: how many of each type, and in which rooms.">
   </div>
 </section>
 
@@ -185,7 +198,7 @@
     <li><h3>Bring your tool sets</h3><p>Loads Bluebeam tool sets (.btx). Open a drawing that's already marked up and its tools come back with it.</p></li>
     <li><h3>Nothing lost</h3><p>Every change is kept on your computer as you make it. After a crash or a power cut, it's still there.</p></li>
     <li><h3>Your drawings stay with you</h3><p>Monday doesn't upload anything and doesn't track you. Only the parts Claude needs leave your computer, and only when you ask it something.</p></li>
-    <li><h3>Any scale</h3><p>Set one for each sheet, or for one detail on a sheet. Not sure it printed true? Calibrate from a dimension you trust.</p></li>
+    <li><h3>Any scale, your units</h3><p>Set a scale for each sheet or detail, or calibrate from a dimension. Pick decimal feet, feet and inches, metres or millimetres once, and the list, Excel and the saved PDF all follow.</p></li>
     <li><h3>All the markups too</h3><p>Clouds, callouts, text, highlights, arrows, stamps, and a legend that keeps up as you measure.</p></li>
   </ul>
 </section>
@@ -196,7 +209,7 @@
     <h2>Free.</h2>
     <p class="lead">No account, no trial, no card. Download it and open a drawing.</p>
     <p class="cta"><a class="btn" href="download/MondaySetup.exe" download data-get>Download for Windows</a></p>
-    <p class="under"><span data-info>Version 1.5.0, 75 MB</span>. Windows 11 or 10, 64-bit.</p>
+    <p class="under"><span data-info>Version 1.6.0, 75 MB</span>. Windows 11 or 10, 64-bit.</p>
     <p class="other" id="other" hidden>You're not on Windows right now. Open this page on a Windows computer to install Monday.</p>
 
     <ol class="steps">
@@ -215,11 +228,11 @@
     <div><dt>Size</dt><dd>75 MB to download, 180 MB installed.</dd></div>
     <div><dt>Opens</dt><dd>PDF drawings, and Bluebeam tool sets (.btx).</dd></div>
     <div><dt>Saves</dt><dd>PDF, Excel (.xlsx) and CSV.</dd></div>
-    <div><dt>Measures</dt><dd>Length, polylength, area with cutouts, perimeter, count, angle, wall area from a height, volume from a depth, and room fill. For ceilings, a T-bar layout with mains, tees and wall angle.</dd></div>
+    <div><dt>Measures</dt><dd>Length, polylength, area with cutouts, perimeter, count, angle, wall area from a height, volume from a depth, and room fill. For ceilings, mains, tees, panels and wall angle, from the printed grid or laid out new.</dd></div>
     <div><dt>Trades</dt><dd><span data-trades></span> trades, <span data-tools></span> tools to start with, and any you add.</dd></div>
-    <div><dt>Units</dt><dd>Feet and inches, decimal feet, or metric.</dd></div>
+    <div><dt>Units</dt><dd>Decimal feet, feet and inches, metres or millimetres.</dd></div>
     <div><dt>Removing it</dt><dd>Windows Settings, Apps, Monday. Your drawings and tool sets stay.</dd></div>
-    <div><dt>Licence</dt><dd>Free and open source, GNU AGPL 3.0 or later. <a href="download/Monday-1.5.0-source.zip" download data-source>Get the source</a>.</dd></div>
+    <div><dt>Licence</dt><dd>Free and open source, GNU AGPL 3.0 or later. <a href="download/Monday-1.6.0-source.zip" download data-source>Get the source</a>.</dd></div>
     <div><dt>Check the file</dt><dd>SHA-256 <code data-sha></code></dd></div>
   </dl>
 </section>
@@ -229,10 +242,11 @@
   <div class="wrap">
     <ol>
       <li id="n1">Timed on December 31, 2026, on the 17-room sample clinic shown here, with a clean drawing and the door gap set to 7 feet. Real drawings can be messier, and busy or renovation plans can fool room fill. Look at each outline before you use the number.</li>
-      <li id="n2">On a flat form the boxes are a first try. Where one is missing, click there and type. A signature goes on the PDF as a picture. It is not a certificate-based digital signature.</li>
-      <li id="n3">Match is exact when your computer has the font that's on the sheet. When it doesn't, Monday says so and uses the closest one it can find.</li>
-      <li id="n4">For files that open but won't let you print, copy or mark them up. If a file needs a password just to open, Monday can't guess it: type it once. Only unlock files you're allowed to unlock.</li>
-      <li id="n5">Claude is made by Anthropic and is not part of Monday. It needs Claude Code on your computer and your own Claude account, which may cost money. When you ask it something, the parts of the drawing it needs go to Anthropic. It can make mistakes, so check its answers.</li>
+      <li id="n2">The grid has to be drawn as lines in the PDF, not scanned. Ceilings printed in a different line style need a mark of their own. Room and ceiling names come from the text on the sheet, and Monday tells you how many it couldn't find. Check it like any takeoff.</li>
+      <li id="n3">On a flat form the boxes are a first try. Where one is missing, click there and type. A signature goes on the PDF as a picture. It is not a certificate-based digital signature.</li>
+      <li id="n4">Match is exact when your computer has the font that's on the sheet. When it doesn't, Monday says so and uses the closest one it can find.</li>
+      <li id="n5">For files that open but won't let you print, copy or mark them up. If a file needs a password just to open, Monday can't guess it: type it once. Only unlock files you're allowed to unlock.</li>
+      <li id="n6">Claude is made by Anthropic and is not part of Monday. It needs Claude Code on your computer and your own Claude account, which may cost money. When you ask it something, the parts of the drawing it needs go to Anthropic. It can make mistakes, so check its answers.</li>
     </ol>
     <p>Harbour Street Clinic is a made-up building. Every screenshot on this page is the real program.</p>
     <p>Monday is an independent project. It is not made by, or connected with, Bluebeam, Anthropic, Microsoft or monday.com. Their names belong to them.</p>
@@ -240,8 +254,8 @@
   </div>
 </footer>
 
-<script src="plan.js?v=1.5.0"></script>
-<script src="trades.js?v=1.5.0"></script>
-<script src="page.js?v=1.5.0"></script>
+<script src="plan.js?v=1.6.0"></script>
+<script src="trades.js?v=1.6.0"></script>
+<script src="page.js?v=1.6.0"></script>
 </body>
 </html>
