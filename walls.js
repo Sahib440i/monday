@@ -29,7 +29,7 @@
   };
   const cells = xs.map((_, i) => ys.map((_, j) => cell(i, j)));
   const rgb = h => [1, 3, 5].map(k => parseInt(h.substr(k, 2), 16) / 255);
-  const LOOKS = { 1: rgb("#f96a12"), 2: rgb("#3f5796"), 3: rgb("#c9ced8") };           // the program's orange, blue and silver
+  const LOOKS = { 1: rgb("#f26a0a"), 2: rgb("#2a6df4"), 3: rgb("#ced6e3") };           // the program's orange, blue and slate, lit
   const solid = [], quad = (p, n, c) => [0, 1, 2, 0, 2, 3].forEach(k => solid.push(...p[k], ...n, ...c));
   const minus = (a, b) => b.reduce((l, [u, v]) => l.flatMap(([p, q]) => [[p, lo(q, u)], [hi(p, v), q]].filter(r => r[1] - r[0] > .001)), a);
   for (let i = 0; i < xs.length - 1; i++) for (let j = 0; j < ys.length - 1; j++) {

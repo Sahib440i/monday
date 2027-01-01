@@ -1,10 +1,10 @@
 "use strict";
 const LOOK = {
-  "SV-1": ["Sheet vinyl", "Deep blue"], "LVT-1": ["Luxury vinyl tile", "Cosmic orange"], "CPT-1": ["Carpet tile", "Sand"],
-  "PT-1": ["Porcelain tile", "Burgundy"], "SC": ["Sealed concrete", "Graphite"],
+  "SV-1": ["Sheet vinyl", "Blue"], "LVT-1": ["Luxury vinyl tile", "Yellow"], "CPT-1": ["Carpet tile", "Green"],
+  "PT-1": ["Porcelain tile", "Red"], "SC": ["Sealed concrete", "Slate"],
 };
-/* the program's own colours: a line, and an area that runs softly between two */
-const FAMILY = Object.fromEntries(PLAN.family.map(([n, line, a, b, c, d], i) => [n, { line, chip: `linear-gradient(135deg, ${a}, ${b})`, paper: `url(#p${i})`, raw: `url(#r${i})` }]));
+/* the program's own colours: a line, its tint on paper, and the same tint before the strength is taken off */
+const FAMILY = Object.fromEntries(PLAN.family.map(([n, line, paper, raw]) => [n, { line, paper, raw }]));
 const $ = s => document.querySelector(s);
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const sf = (n, d = 1) => n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -15,16 +15,6 @@ const el = (name, at = {}, text) => {
   if (text) e.textContent = text;
   return e;
 };
-
-{
-  const defs = el("svg", { width: 0, height: 0, style: "position:absolute", "aria-hidden": "true" });
-  PLAN.family.forEach(([, , a, b, c, d], i) => [["p", a, b], ["r", c, d]].forEach(([k, from, to]) => {
-    const g = el("linearGradient", { id: k + i, x1: 0, y1: 0, x2: 1, y2: 1 });
-    g.append(el("stop", { "stop-color": from }), el("stop", { offset: 1, "stop-color": to })); defs.append(g);
-  }));
-  document.body.prepend(defs);
-}
-const chipOf = line => Object.values(FAMILY).find(f => f.line === line)?.chip || line;
 
 /* ---- the floor plan: click a room, its real measured area comes up */
 const plan = $("#plan"), rooms = PLAN.rooms, on = new Set();
@@ -86,7 +76,7 @@ function empty(r) {
 const cells = {}, shown = {};
 for (const k of [...Object.keys(LOOK), "all"]) {
   const li = document.createElement("li"), b = document.createElement("b"), name = document.createElement("span");
-  if (k !== "all") { const i = document.createElement("i"); i.style.setProperty("--c", FAMILY[LOOK[k][1]].chip); name.append(i); }
+  if (k !== "all") { const i = document.createElement("i"); i.style.setProperty("--c", FAMILY[LOOK[k][1]].line); name.append(i); }
   name.append(k === "all" ? "Total" : LOOK[k][0]);
   b.textContent = "0 sf"; shown[k] = 0;
   li.append(name, b); $("#tally").append(li); cells[k] = b;
@@ -147,8 +137,8 @@ new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); 
 {
   const tint = $("#tint"), now = {}, paint = {}; let held = "LVT-1";
   for (const k in LOOK) now[k] = LOOK[k][1];
-  const swatches = Object.entries(FAMILY).map(([name, { chip, line }]) => {
-    const b = make("button"); b.type = "button"; b.style.setProperty("--l", line); b.style.setProperty("--f", chip); b.setAttribute("aria-label", name);
+  const swatches = Object.entries(FAMILY).map(([name, { line }]) => {
+    const b = make("button"); b.type = "button"; b.style.setProperty("--l", line); b.style.setProperty("--f", line); b.setAttribute("aria-label", name);
     b.addEventListener("click", () => { now[held] = name; dress(); });
     $("#dots").append(b); return [name, b];
   });
@@ -179,14 +169,14 @@ new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); 
 const SHOWN = ["Sheet vinyl", "Carpet tile", "Slab on grade - 0'-4\"", "Grade beam - 3'", "Cast-in-place pile", "2x4 light", "Branch conduit", "Domestic cold water", "Sanitary drain", "Sink"];
 for (const name of SHOWN) {
   const t = PLAN.totals.find(t => t.name === name), tr = document.createElement("tr"), th = document.createElement("th"), i = document.createElement("i");
-  th.scope = "row"; i.style.setProperty("--c", t.sf ? chipOf(t.color) : t.color); th.append(i, t.name); tr.append(th);
+  th.scope = "row"; i.style.setProperty("--c", t.color); th.append(i, t.name); tr.append(th);
   for (const v of [t.sheet, t.lf || t.sf ? "" : t.items, t.lf ? sf(t.lf) : "", t.sf ? sf(t.sf) : "", t.cy ? sf(t.cy) : ""]) { const td = document.createElement("td"); td.textContent = v; tr.append(td); }
   tr.append(make("td", "one", t.cy ? `${sf(t.cy)} cu yd` : t.sf ? `${sf(t.sf)} sf` : t.lf ? `${sf(t.lf)} ft` : String(t.items)));   // a phone shows this one instead
   $("#totals").append(tr);
 }
 
 /* ---- pick a trade: the program's own list */
-const mark = ([kind, name, color]) => { const li = make("li", kind, name); li.style.setProperty("--c", kind === "a" ? chipOf(color) : color); return li; };
+const mark = ([kind, name, color]) => { const li = make("li", kind, name); li.style.setProperty("--c", color); return li; };
 const toolCount = TRADES.reduce((a, t) => a + t.sets.reduce((b, s) => b + s[1].length, 0), ALWAYS[0][1].length);
 document.querySelectorAll("[data-trades]").forEach(e => e.textContent = TRADES.length);
 document.querySelectorAll("[data-tools]").forEach(e => e.textContent = toolCount);

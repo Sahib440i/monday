@@ -220,9 +220,9 @@ ul, ol { list-style: none; padding: 0; }
 .floor:focus-visible { stroke-width: 1.3; }
 .which b { display: block; font-size: 26px; letter-spacing: -.015em; font-weight: 600; line-height: 1.2; }
 .which span { color: var(--dim); }
-.dots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 22px -5px 30px; }
-.dots button { aspect-ratio: 1; padding: 5px; border: 0; background: none; cursor: pointer; border-radius: 50%; }
-.dots button::before { content: ""; display: block; height: 100%; border-radius: 50%; background: var(--f); transition: transform .2s; }
+.dots { display: grid; grid-template-columns: repeat(5, 44px); justify-content: space-between; row-gap: 10px; max-width: 340px; margin: 22px -6px 30px; }
+.dots button { position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; }
+.dots button::before { content: ""; position: absolute; left: 6px; top: 6px; width: 32px; height: 32px; border-radius: 50%; background: var(--f); transition: transform .2s; }
 .dots button:hover::before { transform: scale(1.08); }
 .dots button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--l); }
 .knobs label { display: flex; justify-content: space-between; font-weight: 600; }

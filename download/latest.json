@@ -1,8 +1,8 @@
 {
- "version": "1.7.0",
+ "version": "1.7.1",
  "file": "download/MondaySetup.exe",
- "bytes": 75090944,
- "mb": 75,
- "sha256": "dae1b3e7959126a70c3cb40b878b35986deff1565f82611c884fe96b71f642b7",
- "source": "download/Monday-1.7.0-source.zip"
+ "bytes": 83605504,
+ "mb": 84,
+ "sha256": "17111bae8b21f843882cc6188b39274a6614057a8460943c32f537305c16368a",
+ "source": "download/Monday-1.7.1-source.zip"
 }
