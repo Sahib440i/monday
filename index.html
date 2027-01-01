@@ -5,39 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monday: free takeoff program for Windows</title>
 <meta name="description" content="Takeoffs from PDF drawings, for every trade. Areas, lengths, counts and volumes, form filling, signatures and Excel export. Free, with no account.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#08080a">
 <meta property="og:title" content="Monday. Click a room. Get the area.">
 <meta property="og:description" content="A free takeoff program for every trade. No account.">
-<meta property="og:image" content="https://sahib440i.github.io/monday/media/share.jpg">
+<meta property="og:image" content="https://sahib440i.github.io/monday/media/share.jpg?v=1.7.0">
 <meta property="og:url" content="https://sahib440i.github.io/monday/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="media/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=1.6.0">
+<link rel="icon" href="media/icon.svg?v=1.7.0" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=1.7.0">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
 
-<header class="bar">
+<header class="top">
   <nav class="wrap" aria-label="Main">
-    <a class="brand" href="#top"><img src="media/icon.svg" alt="" width="26" height="26">Monday</a>
+    <a class="brand" href="#top"><img src="media/icon.svg?v=1.7.0" alt="" width="26" height="26">Monday</a>
     <div class="links">
       <a href="#trades">Trades</a>
       <a href="#measure">Measure</a>
+      <a href="#colours">Colours</a>
       <a href="#pdf">PDF tools</a>
       <a href="#claude">Claude</a>
       <a href="#specs">Specs</a>
     </div>
-    <a class="btn small" href="#download">Download</a>
   </nav>
 </header>
 
+<div class="veil" id="veil"></div>
+<div class="bar on-dark" id="bar">
+  <div class="line">
+    <a class="brand" href="#top">Monday</a>
+    <button type="button" class="pill" id="explore" aria-expanded="false" aria-controls="menu">Explore</button>
+    <a class="pill blue" href="#download">Download</a>
+  </div>
+  <div class="menu" id="menu"><nav aria-label="On this page">
+    <a href="#trades">Pick your trade</a>
+    <a href="#rise">Walls</a>
+    <a href="#measure">Counts, slabs and pipe</a>
+    <a href="#ceilings">Ceilings</a>
+    <a href="#colours">Colours</a>
+    <a href="#excel">Excel</a>
+    <a href="#pdf">PDF tools</a>
+    <a href="#claude">Claude</a>
+    <a href="#specs">Specs</a>
+  </nav></div>
+</div>
+
 <main id="main">
 
-<section class="hero" id="top">
+<section class="hero dark" id="top">
   <h1>Click a room.<br class="br"> Get the area.</h1>
-  <p class="lead">Monday is a free takeoff program for Windows, built for every trade. Open your drawings, measure what you need, and send the numbers to Excel.</p>
-  <p class="cta"><a class="btn" href="download/MondaySetup.exe" download data-get>Download for Windows</a></p>
+  <p class="lead">A free takeoff program for Windows, built for every trade.</p>
+  <p class="cta"><a class="btn" id="get" href="download/MondaySetup.exe" download data-get>Download for Windows</a></p>
   <p class="under">Free. No account.</p>
 
   <figure class="demo" id="demo">
@@ -56,8 +76,8 @@
     <p class="lead">Sheets and tools on the left. Your takeoff adding itself up underneath. The drawing gets everything else.</p>
   </div>
   <div class="window">
-    <img src="media/window-dark.webp?v=1.6.0" width="2400" height="1459" alt="Monday with a floor plan open. Every room is filled in the colour of its floor finish, and the list below adds up the areas.">
-    <img src="media/window-light.webp?v=1.6.0" width="2400" height="1459" alt="The same drawing with Monday in light colours." class="alt" loading="lazy">
+    <img src="media/window-dark.webp?v=1.7.0" width="2400" height="1459" alt="Monday with a floor plan open. Every room is filled in the colour of its floor finish, and the list below adds up the areas.">
+    <img src="media/window-light.webp?v=1.7.0" width="2400" height="1459" alt="The same drawing with Monday in light colours." class="alt" loading="lazy">
   </div>
   <div class="switch" role="group" aria-label="Window colours">
     <button type="button" aria-pressed="true" data-look="dark">Dark</button>
@@ -74,60 +94,81 @@
 </section>
 
 <section class="numbers wrap">
-  <h2>We clicked 17 rooms and timed it.</h2>
-  <dl>
-    <div><dt>All 17 filled, named and added up</dt><dd>58<span> seconds</span></dd></div>
-    <div><dt>Furthest any room was from its true size</dt><dd>0.8<span>%</span></dd></div>
-    <div><dt>Rooms traced by hand</dt><dd>0</dd></div>
+  <h2>We clicked 17 rooms and timed&nbsp;it.</h2>
+  <dl class="tiles">
+    <div class="wide"><dt>All 17 filled, named and added up</dt><dd class="g1">58<span> seconds</span></dd><svg id="mini" viewBox="-1.5 -1.5 115 65" aria-hidden="true"></svg></div>
+    <div><dt>Furthest any room was from its true size</dt><dd class="g2">0.8<span>%</span></dd></div>
+    <div><dt>Rooms traced by hand</dt><dd class="g3">0</dd></div>
   </dl>
   <p class="note">Click the next room without waiting for the last one. Monday finds the walls, ignores the door swings and furniture, and reads the room's name off the drawing.<a href="#n1" class="fn" aria-label="Note 1">1</a></p>
 </section>
 
-<section class="rows" id="measure">
-  <div class="row wrap">
-    <div class="say">
-      <h2>One click, one light.</h2>
-      <p>Pick a fixture, click each one, and the count keeps itself. Draw the conduit between them and you have the length too. It works the same for doors, plumbing fixtures, sprinkler heads or trees.</p>
+<section class="rise dark" id="rise">
+  <div class="pin">
+    <div class="wrap say">
+      <h2>Walls know their&nbsp;height.</h2>
+      <p>Name a wall <b>W1 - 10'</b>, trace it, and you get the wall area too.</p>
     </div>
-    <img src="media/lights.webp?v=1.6.0" width="1754" height="1204" loading="lazy" alt="A lighting plan with a red dot on every 2x4 light, a green mark on every downlight, and the conduit traced between them.">
+    <canvas id="stand" tabindex="0" role="img" aria-label="The sample clinic. Its traced walls rise from the flat plan to ten feet as you scroll. Drag, or use the left and right arrow keys, to turn it."></canvas>
+    <img class="instead" src="media/walls.webp?v=1.7.0" width="1754" height="1204" loading="lazy" alt="Partitions traced in orange and blue on a floor plan, with their lengths, and a dark red tick on every door.">
+    <dl class="wrap hud">
+      <div><dt>Height</dt><dd><b data-high>10.0</b> ft</dd></div>
+      <div><dt><i style="--c:#f96a12"></i>W1, 446 ft</dt><dd><b data-w="1">4,460</b> sf</dd></div>
+      <div><dt><i style="--c:#5470b4"></i>W2, 72 ft</dt><dd><b data-w="2">720</b> sf</dd></div>
+      <div><dt><i style="--c:#c9ced8"></i>W3, 348 ft</dt><dd><b data-w="3">3,480</b> sf</dd></div>
+      <div class="sum"><dt>One side, openings not taken out</dt><dd><b data-w="all">8,660</b> sf</dd></div>
+    </dl>
+    <p class="wrap aside">Drag to turn it. The standing walls are drawn for this page; in Monday you work on the flat sheet.</p>
   </div>
-  <div class="row wrap flip">
-    <div class="say">
-      <h2>Slabs know their depth.</h2>
-      <p>Name an area <b>Slab on grade - 0'-4"</b> and you get cubic yards along with square feet. Same for gravel, topsoil, asphalt and excavation.</p>
-    </div>
-    <img src="media/slab.webp?v=1.6.0" width="1754" height="1204" loading="lazy" alt="A foundation plan with two slab thicknesses filled in pink and purple, grade beams in blue and a mark on every pile.">
+</section>
+
+<section class="strip-of" id="measure">
+  <div class="wrap head">
+    <h2>If it's on the sheet, count&nbsp;it.</h2>
+    <div class="turn"><button type="button" id="back" aria-label="Previous picture" disabled></button><button type="button" id="next" aria-label="Next picture"></button></div>
   </div>
-  <div class="row wrap">
-    <div class="say">
-      <h2>Walls know their height.</h2>
-      <p>Name a wall <b>W1 - 10'</b> and every length you draw gives you the wall area too. Points snap to the lines on the drawing, so corners land where they should.</p>
-    </div>
-    <img src="media/walls.webp?v=1.6.0" width="1754" height="1204" loading="lazy" alt="Partitions traced in red and blue on a floor plan, with their lengths, and a tick on every door.">
-  </div>
-  <div class="row wrap flip">
-    <div class="say">
-      <h2>Follow the pipe.</h2>
-      <p>Click along a run and every bend adds to the total. Water, drain, gas, duct and cable each keep their own colour and their own number.</p>
-    </div>
-    <img src="media/pipes.webp?v=1.6.0" width="1754" height="1204" loading="lazy" alt="A plumbing plan with cold water traced in red, drains in orange, and marks on the fixtures in two washrooms.">
-  </div>
+  <ul class="strip" id="strip" tabindex="0" aria-label="Kinds of takeoff">
+    <li><img src="media/lights.webp?v=1.7.0" width="1754" height="1204" loading="lazy" alt="A lighting plan with a mark on every 2x4 light, downlight and switch, each in its own colour, and the conduit traced between them."><h3>One click, one light.</h3><p>Click each fixture and the count keeps itself. Same for doors, sprinkler heads or trees.</p></li>
+    <li><img src="media/slab.webp?v=1.7.0" width="1754" height="1204" loading="lazy" alt="A foundation plan with two slab thicknesses filled in two colours, grade beams outlined and a mark on every pile."><h3>Slabs know their depth.</h3><p>Name an area <b>Slab on grade - 0'-4"</b> and you get cubic yards along with square feet.</p></li>
+    <li><img src="media/pipes.webp?v=1.7.0" width="1754" height="1204" loading="lazy" alt="A plumbing plan with cold water and drains traced in their own colours, and marks on the fixtures in two washrooms."><h3>Follow the pipe.</h3><p>Click along a run and every bend adds up. Water, drain, gas, duct and cable each keep their own number.</p></li>
+    <li><img src="media/walls.webp?v=1.7.0" width="1754" height="1204" loading="lazy" alt="Partitions traced in orange and blue on a floor plan, with their lengths, and a dark red tick on every door."><h3>Corners land where they should.</h3><p>Points snap to the lines that are already on the drawing.</p></li>
+  </ul>
 </section>
 
 <section class="grid wrap" id="ceilings">
   <h2>Mark a bit. Monday does the&nbsp;rest.</h2>
   <p class="lead">Mark one main tee, one cross tee and one panel on a reflected ceiling plan, then press G. Monday follows the grid that's already printed on the sheet, room after room, and names each ceiling from its tag.<a href="#n2" class="fn" aria-label="Note 2">2</a></p>
-  <div class="two">
-    <figure><img src="media/ceiling-one.webp?v=1.6.0" width="1400" height="925" loading="lazy" alt="A reflected ceiling plan with one red main tee, one blue cross tee and one yellow panel marked in the staff room."><figcaption>What we marked</figcaption></figure>
-    <figure><img src="media/ceiling-all.webp?v=1.6.0" width="1400" height="925" loading="lazy" alt="The same plan with every tee traced and every grid ceiling filled in, yellow for ACT-1 and green for ACT-2. The drywall ceilings are left empty."><figcaption>What Monday added</figcaption></figure>
+  <div class="swap" id="swap">
+    <img src="media/ceiling-one.webp?v=1.7.0" width="1620" height="1070" loading="lazy" alt="A reflected ceiling plan with one orange main tee, one blue cross tee and one sand panel marked in the staff room.">
+    <img class="alt" src="media/ceiling-all.webp?v=1.7.0" width="1620" height="1070" loading="lazy" alt="The same plan with every tee traced and every grid ceiling filled in, sand for ACT-1 and light blue for ACT-2. The drywall ceilings are left empty.">
   </div>
+  <div class="mid"><div class="switch" role="group" aria-label="Before and after">
+    <button type="button" aria-pressed="false" data-swap="one">What we marked</button>
+    <button type="button" aria-pressed="true" data-swap="all">What Monday added</button>
+  </div></div>
   <div class="list">
     <div><h3>One total for the job. Open it for each&nbsp;room.</h3><p>Thirty rooms of the same tile are one line in the list, not thirty. Or group by room, and see the mains, tees and panels that go into it.</p></div>
-    <img src="media/ceiling-list.webp?v=1.6.0" width="1230" height="302" loading="lazy" alt="The takeoff list. Main Tee, 1,303.50 feet, is opened to show 86 feet in each exam room.">
+    <img src="media/ceiling-list.webp?v=1.7.0" width="1230" height="302" loading="lazy" alt="The takeoff list. Main Tee, 1,303.50 feet, is opened to show 86 feet in each exam room.">
   </div>
 </section>
 
-<section class="excel wrap">
+<section class="colours" id="colours">
+  <div class="wrap">
+    <h2>Loud or quiet. Your&nbsp;call.</h2>
+    <p class="lead">Twelve colours that hold up next to each other. Change any of them, and set how strong the fills are for the whole drawing with one slider.</p>
+    <div class="mixer">
+      <svg id="tint" viewBox="-3 -3 118 68" role="group" aria-label="The sample plan. Pick a room to change the colour of its floor finish."></svg>
+      <div class="knobs">
+        <p class="which" aria-live="polite"><b id="which"></b><span id="hue"></span></p>
+        <div class="dots" id="dots" role="group" aria-label="Colour"></div>
+        <label for="strong">All fills <output id="much" for="strong"></output></label>
+        <input type="range" id="strong" min="10" max="100" step="1">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="excel wrap" id="excel">
   <h2>Then it's a spreadsheet.</h2>
   <p class="lead">Everything you measured, totalled by type, by room and by sheet, in a normal Excel file. These are real totals from the sample building.</p>
   <div class="sheet" tabindex="0" role="region" aria-label="Takeoff totals">
@@ -142,7 +183,7 @@
   <div class="wrap">
     <h2>What did the addendum change?</h2>
     <p class="lead">Put the new sheet over the old one. Anything only on the old sheet turns red. Anything new turns blue. Here, one wall moved four feet.</p>
-    <img src="media/compare.webp?v=1.6.0" width="1754" height="1100" loading="lazy" alt="Two issues of a floor plan laid over each other. A wall shows once in red and once in blue, four feet apart.">
+    <img src="media/compare.webp?v=1.7.0" width="1754" height="1100" loading="lazy" alt="Two issues of a floor plan laid over each other. A wall shows once in red and once in blue, four feet apart.">
   </div>
 </section>
 
@@ -154,18 +195,18 @@
       <article>
         <h3>Forms fill in like forms</h3>
         <p>Press F. Monday finds the blanks and boxes them, even on a flat PDF that was never made to be filled in. Click, type, press Enter, and you're in the next box.<a href="#n3" class="fn" aria-label="Note 3">3</a></p>
-        <img src="media/form.webp" width="1400" height="1173" loading="lazy" alt="A change order form with a light blue box on every blank. Project, date, name and a tick box are filled in, and it is signed.">
+        <img src="media/form.webp?v=1.7.0" width="1400" height="1173" loading="lazy" alt="A change order form with a light blue box on every blank. Project, date, name and a tick box are filled in, and it is signed.">
       </article>
       <article>
         <h3>A signature, ready for next time</h3>
         <p>Type your name, pick the one you like, or draw your own. Monday keeps it on your computer, and signing takes one click after that.<a href="#n3" class="fn" aria-label="Note 3">3</a></p>
-        <img src="media/sign.webp" width="1000" height="823" loading="lazy" alt="Eight signature styles for the name Alex Morgan, with the first one picked.">
+        <img src="media/sign.webp?v=1.7.0" width="1000" height="823" loading="lazy" alt="Eight signature styles for the name Alex Morgan, with the first one picked.">
       </article>
       <article>
         <h3>Match the font that's there</h3>
         <p>Drag a box around any words on the sheet. What you type next has the same font, size and colour. Note 6 below is ours.<a href="#n4" class="fn" aria-label="Note 4">4</a></p>
-        <img src="media/match-before.webp" width="1400" height="784" loading="lazy" alt="Five notes on a drawing, with a box dragged around the fifth.">
-        <img src="media/match-after.webp" width="1400" height="784" loading="lazy" alt="The same notes with a sixth added in the same lettering.">
+        <img src="media/match-before.webp?v=1.7.0" width="1400" height="784" loading="lazy" alt="Five notes on a drawing, with a box dragged around the fifth.">
+        <img src="media/match-after.webp?v=1.7.0" width="1400" height="784" loading="lazy" alt="The same notes with a sixth added in the same lettering.">
       </article>
       <article class="lock">
         <h3>Unlock in one click</h3>
@@ -187,7 +228,7 @@
       <p>This is a real answer. We asked it to count the lights. It got all 52, sorted them by type and room, and told us our sheet was missing its fixture schedule.</p>
       <p class="quiet">Optional. It uses Claude Code with your own Claude account.<a href="#n6" class="fn" aria-label="Note 6">6</a></p>
     </div>
-    <img src="media/claude.webp?v=1.6.0" width="600" height="1250" loading="lazy" alt="The Claude panel with a table of light fixtures: how many of each type, and in which rooms.">
+    <img src="media/claude.webp?v=1.7.0" width="600" height="1250" loading="lazy" alt="The Claude panel with a table of light fixtures: how many of each type, and in which rooms.">
   </div>
 </section>
 
@@ -205,11 +246,11 @@
 
 <section class="free" id="download">
   <div class="wrap">
-    <img src="media/icon.svg" alt="" width="104" height="104">
+    <img src="media/icon.svg?v=1.7.0" alt="" width="104" height="104">
     <h2>Free.</h2>
     <p class="lead">No account, no trial, no card. Download it and open a drawing.</p>
     <p class="cta"><a class="btn" href="download/MondaySetup.exe" download data-get>Download for Windows</a></p>
-    <p class="under"><span data-info>Version 1.6.0, 75 MB</span>. Windows 11 or 10, 64-bit.</p>
+    <p class="under"><span data-info>Version 1.7.0, 75 MB</span>. Windows 11 or 10, 64-bit.</p>
     <p class="other" id="other" hidden>You're not on Windows right now. Open this page on a Windows computer to install Monday.</p>
 
     <ol class="steps">
@@ -232,7 +273,7 @@
     <div><dt>Trades</dt><dd><span data-trades></span> trades, <span data-tools></span> tools to start with, and any you add.</dd></div>
     <div><dt>Units</dt><dd>Decimal feet, feet and inches, metres or millimetres.</dd></div>
     <div><dt>Removing it</dt><dd>Windows Settings, Apps, Monday. Your drawings and tool sets stay.</dd></div>
-    <div><dt>Licence</dt><dd>Free and open source, GNU AGPL 3.0 or later. <a href="download/Monday-1.6.0-source.zip" download data-source>Get the source</a>.</dd></div>
+    <div><dt>Licence</dt><dd>Free and open source, GNU AGPL 3.0 or later. <a href="download/Monday-1.7.0-source.zip" download data-source>Get the source</a>.</dd></div>
     <div><dt>Check the file</dt><dd>SHA-256 <code data-sha></code></dd></div>
   </dl>
 </section>
@@ -254,8 +295,9 @@
   </div>
 </footer>
 
-<script src="plan.js?v=1.6.0"></script>
-<script src="trades.js?v=1.6.0"></script>
-<script src="page.js?v=1.6.0"></script>
+<script src="plan.js?v=1.7.0"></script>
+<script src="trades.js?v=1.7.0"></script>
+<script src="page.js?v=1.7.0"></script>
+<script src="walls.js?v=1.7.0"></script>
 </body>
 </html>
