@@ -211,7 +211,7 @@ document.querySelectorAll(".switch").forEach(w => {
   all.forEach(b => b.addEventListener("click", () => {
     set(b);
     if (b.dataset.look) $(".window").classList.toggle("light", b.dataset.look === "light");
-    if (b.dataset.swap) $("#swap").classList.toggle("one", b.dataset.swap === "one");
+    if (b.dataset.swap) $("#swap").classList.toggle("before", b.dataset.swap === "one");
   }));
 });
 

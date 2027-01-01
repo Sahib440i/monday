@@ -240,7 +240,7 @@ ul, ol { list-style: none; padding: 0; }
 .swap { position: relative; margin-top: 52px; border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
 .swap img { width: 100%; }
 .swap .alt { position: absolute; inset: 0; transition: opacity .35s; }
-.swap.one .alt { opacity: 0; }
+.swap.before .alt { opacity: 0; }
 .mid { text-align: center; }
 .mid .switch { margin-top: 24px; }
 .list { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(32px, 5vw, 72px); align-items: center; margin-top: 64px; }
